@@ -2,7 +2,7 @@
   "short_name": "Valentina Luotto",
   "name": "Dott.ssa Valentina Luotto",
   "icons": [{
-    "src": "icon.png",
+    "src": "icon.png?v=d0f3e02",
     "type": "image/png",
     "sizes": "192x192"
   }],
