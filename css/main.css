@@ -1,372 +1,426 @@
-/*! HTML5 Boilerplate v7.3.0 | MIT License | https://html5boilerplate.com/ */
-
-/* main.css 2.0.0 | MIT License | https://github.com/h5bp/main.css#readme */
-/*
- * What follows is the result of much research on cross-browser styling.
- * Credit left inline and big thanks to Nicolas Gallagher, Jonathan Neal,
- * Kroc Camen, and the H5BP dev community and team.
- */
-
-/* ==========================================================================
-   Base styles: opinionated defaults
-   ========================================================================== */
-
-html {
-  color: #222;
-  font-size: 1.5em;
-  line-height: 1.4;
-  font-family: 'EB Garamond', serif;
-  background-color: #333;
+:root {
+  color-scheme: light;
+  --paper: #f8f2e9;
+  --sage: #d1d2b0;
+  --sage-light: #e9ebdb;
+  --olive: #303618;
+  --ink: #2a2a21;
+  --olive-hover: #444e26;
+  --line: #a5a585;
+  --focus: #92432c;
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "DM Sans", system-ui, sans-serif;
 }
 
-/*
- * Remove text-shadow in selection highlight:
- * https://twitter.com/miketaylr/status/12228805301
- *
- * Vendor-prefixed and regular ::selection selectors cannot be combined:
- * https://stackoverflow.com/a/16982510/7133471
- *
- * Customize the background color to match your design.
- */
-
-::-moz-selection {
-  background: #b3d4fc;
-  text-shadow: none;
+* {
+  box-sizing: border-box;
 }
 
-::selection {
-  background: #b3d4fc;
-  text-shadow: none;
-}
-
-/*
- * A better looking default horizontal rule
- */
-
-hr {
-  display: block;
-  height: 1px;
-  border: 0;
-  border-top: 1px solid #ccc;
-  margin: 1em 0;
-  padding: 0;
-}
-
-/*
- * Remove the gap between audio, canvas, iframes,
- * images, videos and the bottom of their containers:
- * https://github.com/h5bp/html5-boilerplate/issues/440
- */
-
-audio,
-canvas,
-iframe,
-img,
-svg,
-video {
-  vertical-align: middle;
-}
-
-/*
- * Remove default fieldset styles.
- */
-
-fieldset {
-  border: 0;
+body {
   margin: 0;
-  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.125rem/1.5 var(--sans);
 }
 
-/*
- * Allow only vertical resizing of textareas.
- */
-
-textarea {
-  resize: vertical;
-}
-
-/* ==========================================================================
-   Browser Upgrade Prompt
-   ========================================================================== */
-
-.browserupgrade {
-  margin: 0.2em 0;
-  background: #ccc;
-  color: #000;
-  padding: 0.2em 0;
-}
-
-/* ==========================================================================
-   Author's custom styles
-   ========================================================================== */
-
-/* ==========================================================================
-   Helper classes
-   ========================================================================== */
-
-/*
- * Hide visually and from screen readers
- */
-
-.hidden {
-  display: none !important;
-}
-
-/*
-* Hide only visually, but have it available for screen readers:
-* https://snook.ca/archives/html_and_css/hiding-content-for-accessibility
-*
-* 1. For long content, line feeds are not interpreted as spaces and small width
-*    causes content to wrap 1 word per line:
-*    https://medium.com/@jessebeach/beware-smushed-off-screen-accessible-text-5952a4c2cbfe
-*/
-
-.sr-only {
-  border: 0;
-  clip: rect(0, 0, 0, 0);
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  padding: 0;
-  position: absolute;
-  white-space: nowrap;
-  width: 1px;
-  /* 1 */
-}
-
-/*
-* Extends the .sr-only class to allow the element
-* to be focusable when navigated to via the keyboard:
-* https://www.drupal.org/node/897638
-*/
-
-.sr-only.focusable:active,
-.sr-only.focusable:focus {
-  clip: auto;
-  height: auto;
+h1,
+h2,
+h3,
+h4 {
   margin: 0;
-  overflow: visible;
-  position: static;
-  white-space: inherit;
-  width: auto;
+  color: var(--olive);
+  font-family: var(--serif);
+  font-weight: 700;
+  line-height: 1.12;
 }
 
-/*
-* Hide visually and from screen readers, but maintain layout
-*/
-
-.invisible {
-  visibility: hidden;
+h2 {
+  font-size: clamp(2.1rem, 4vw, 3.4rem);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
-/*
-* Clearfix: contain floats
-*
-* For modern browsers
-* 1. The space content is one way to avoid an Opera bug when the
-*    `contenteditable` attribute is included anywhere else in the document.
-*    Otherwise it causes space to appear at the top and bottom of elements
-*    that receive the `clearfix` class.
-* 2. The use of `table` rather than `block` is only necessary if using
-*    `:before` to contain the top-margins of child elements.
-*/
-
-.clearfix:before,
-.clearfix:after {
-  content: " ";
-  /* 1 */
-  display: table;
-  /* 2 */
+h3 {
+  font-size: clamp(1.35rem, 2.25vw, 1.95rem);
+  letter-spacing: -0.025em;
 }
 
-.clearfix:after {
-  clear: both;
-}
-
-/* ==========================================================================
-   EXAMPLE Media Queries for Responsive Design.
-   These examples override the primary ('mobile first') styles.
-   Modify as content requires.
-   ========================================================================== */
-
-@media only screen and (min-width: 35em) {
-  /* Style adjustments for viewports that meet the condition */
-}
-
-@media print,
-  (-webkit-min-device-pixel-ratio: 1.25),
-  (min-resolution: 1.25dppx),
-  (min-resolution: 120dpi) {
-  /* Style adjustments for high resolution devices */
-}
-
-/* ==========================================================================
-   Print styles.
-   Inlined to avoid the additional HTTP request:
-   https://www.phpied.com/delay-loading-your-print-css/
-   ========================================================================== */
-
-@media print {
-  *,
-  *:before,
-  *:after {
-    background: transparent !important;
-    color: #000 !important;
-    /* Black prints faster */
-    box-shadow: none !important;
-    text-shadow: none !important;
-  }
-  a,
-  a:visited {
-    text-decoration: underline;
-  }
-  a[href]:after {
-    content: " (" attr(href) ")";
-  }
-  abbr[title]:after {
-    content: " (" attr(title) ")";
-  }
-  /*
-     * Don't show links that are fragment identifiers,
-     * or use the `javascript:` pseudo protocol
-     */
-  a[href^="#"]:after,
-  a[href^="javascript:"]:after {
-    content: "";
-  }
-  pre {
-    white-space: pre-wrap !important;
-  }
-  pre,
-  blockquote {
-    border: 1px solid #999;
-    page-break-inside: avoid;
-  }
-  /*
-     * Printing Tables:
-     * https://web.archive.org/web/20180815150934/http://css-discuss.incutio.com/wiki/Printing_Tables
-     */
-  thead {
-    display: table-header-group;
-  }
-  tr,
-  img {
-    page-break-inside: avoid;
-  }
-  p,
-  h2,
-  h3 {
-    orphans: 3;
-    widows: 3;
-  }
-  h2,
-  h3 {
-    page-break-after: avoid;
-  }
-}
-
-/*
-  VALENTINA
-*/
-
+p,
 ul {
-  list-style-type: none;
+  margin: 0;
 }
 
-.topBar {
-  height: 40px;
-  vertical-align: middle;
-  display: table-cell;
-  text-align: left;
-  padding: 20px;
+a {
+  color: inherit;
+  text-underline-offset: 0.22em;
 }
 
-.mainBanner {
-  background-image: url("../img/bg_banner.jpg");
-  background-size: cover;
-  padding: 30px 0 0 0;
+a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
 }
 
-.nameTag {
-  text-align: center;
-  background-color: #FFFFFFDD;
-  margin: 0 auto;
-  padding: 10px;
-  position: relative;
-  border-radius: 50px;
-  padding: 25px;
-  margin-left: 25px;
-  margin-right: 25px;
+main:focus {
+  outline: none;
 }
 
-.cardsContainer {
-  align-items: baseline;
+section[id] {
+  scroll-margin-top: 1.5rem;
+}
+
+.section-arrival > span {
+  --arrival-wash: #ead8bc;
+  border-radius: 0.16em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background-image: linear-gradient(var(--focus), var(--focus));
+  background-position: left bottom;
+  background-repeat: no-repeat;
+  background-size: 0 0;
+  animation: section-arrival 2.5s ease-in-out;
+}
+
+@keyframes section-arrival {
+  0% {
+    background-color: transparent;
+    background-size: 0% 0.06em;
+    box-shadow: 0 0 0 0 transparent;
+  }
+  18%,
+  68% {
+    background-color: var(--arrival-wash);
+    background-size: 100% 0.06em;
+    box-shadow: 0 0 0 0.12em var(--arrival-wash);
+  }
+  100% {
+    background-color: transparent;
+    background-size: 100% 0;
+    box-shadow: 0 0 0 0.12em transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-arrival > span {
+    animation-name: section-arrival-steady;
+  }
+
+  @keyframes section-arrival-steady {
+    from,
+    to {
+      background-color: var(--arrival-wash);
+      background-size: 100% 0.06em;
+      box-shadow: 0 0 0 0.12em var(--arrival-wash);
+    }
+  }
+}
+
+.container {
+  width: min(100% - clamp(2rem, 8vw, 8rem), 86rem);
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 0.5rem;
+  padding: 0.65rem 1rem;
+  background: var(--olive);
+  color: var(--paper);
+  transform: translateY(-150%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.header-inner {
   display: flex;
-  flex-direction: row;
+  min-height: 4.3rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.wordmark {
+  color: var(--olive);
+  font: 700 clamp(1.45rem, 3vw, 2.2rem)/1.15 var(--serif);
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+.nav-list {
+  display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  padding-top: 16px;
-  padding-bottom: 16px;
+  gap: clamp(1rem, 3vw, 3rem);
+  padding: 0;
+  list-style: none;
 }
 
-.card {
+.nav-list a {
+  display: inline-block;
+  padding-block: 0.55rem;
+  color: var(--olive);
+  font-size: clamp(1rem, 1.6vw, 1.35rem);
+  text-decoration: none;
+}
+
+.wordmark:hover,
+.nav-list a:hover {
+  text-decoration: underline;
+}
+
+.hero {
+  display: grid;
+  min-height: clamp(26rem, 33vw, 32rem);
+  align-items: center;
+  background: var(--sage) url("../img/hero-botanical.webp") center / cover no-repeat;
+  color: var(--olive);
   text-align: center;
-  width: 360px;
-  background-color: #FFFFFFDD;
-  box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
-  transition: 0.3s;
-  border-radius: 5px;
-  margin: 20px;
 }
 
-.cardTitle {
-  color: #FFFFFFDD;
-  font-weight: bold;
-  background-color: #AB232DDD;
-  border-radius: 5px 5px 0 0;
-  padding: 16px;
+.hero-inner {
+  width: min(83%, 68rem);
+  margin-inline: auto;
+  padding-block: 4rem;
 }
 
-.cardContent {
-  padding: 0 16px;
+.hero h1 {
+  font-size: clamp(3.4rem, 5.12vw, 5rem);
+  letter-spacing: -0.055em;
+  text-wrap: balance;
 }
 
-.cardImage {
+.hero-specialty {
+  margin-block-start: 0.85rem;
+  font-size: clamp(1.3rem, 2.4vw, 2.25rem);
+  line-height: 1.26;
+  text-wrap: balance;
+}
+
+.hero-inclusion {
+  margin-block-start: 1.35rem;
+  font-size: clamp(1.05rem, 2vw, 1.7rem);
+}
+
+.button {
+  display: inline-block;
+  padding: 0.65em 1.5em;
+  border: 1px solid transparent;
+  border-radius: 0.65rem;
+  background: var(--olive);
+  color: var(--paper);
+  font: 700 1rem/1.35 var(--sans);
+  text-align: center;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--olive-hover);
+  color: var(--paper);
+}
+
+.hero .button {
+  margin-block-start: 2.2rem;
+  padding-inline: 1.65em;
+  font-size: clamp(1.05rem, 2vw, 1.8rem);
+}
+
+.section {
+  padding-block: clamp(2rem, 5vw, 4.6rem);
+}
+
+#visite {
+  padding-block-start: clamp(1.9rem, 2.35vw, 2.6rem);
+}
+
+.services,
+.credentials,
+.locations,
+.locations ul {
+  padding: 0;
+  list-style: none;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.8rem, 1.5vw, 1.5rem);
+  margin-block-start: clamp(1rem, 2vw, 1.5rem);
+}
+
+.services li {
+  min-height: 9.75rem;
+  padding: clamp(1.15rem, 2vw, 1.75rem);
+  border: 1px solid #e0d7c7;
+  border-radius: 0.85rem;
+  background: #fcf8f1;
+}
+
+.services p {
+  max-width: 35ch;
+  margin-block-start: 0.55rem;
+}
+
+.training {
+  background: var(--sage-light);
+}
+
+.training-inner {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) 2fr;
+  gap: 1rem clamp(2rem, 5vw, 5rem);
+}
+
+.credentials li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  padding-block: 0.8rem;
+  border-block-start: 1px solid #c3c7ad;
+}
+
+.credentials li:last-child {
+  border-block-end: 1px solid #c3c7ad;
+}
+
+.credential-icon {
+  box-sizing: content-box;
+  width: 1.4rem;
+  height: 1.4rem;
+  padding: 0.6rem;
+  border: 1px solid #d7dac3;
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.credentials strong {
+  color: var(--olive);
+}
+
+#contatti {
+  --appointment-gap: clamp(1.75rem, 3vw, 2.75rem);
+}
+
+.appointment-contact {
+  width: fit-content;
   max-width: 100%;
-  height: 220px;
-  width: 220px;
-  margin-bottom: 10px;
-  border-radius: 8px;
+  margin-block-start: var(--appointment-gap);
+  padding: 0.75rem clamp(1rem, 3vw, 1.5rem);
+  border-inline-start: 0.25rem solid var(--focus);
+  border-radius: 0.4rem;
+  background: #f0e5d5;
 }
 
-.testoGrosso {
-  font-weight: 800;
+.appointment-email {
+  display: inline-block;
+  margin-inline-start: 0.25em;
+  padding-block: 0.35rem;
+  color: var(--olive);
+  font-size: clamp(1.125rem, 2vw, 1.45rem);
+  font-weight: 700;
+  -webkit-user-select: text;
+  user-select: text;
 }
 
-.testoMedio {
-  font-weight: 500;
+.appointment-email:hover {
+  color: var(--focus);
 }
 
-.testoNormale {
-  font-weight: normal;
-  text-decoration:none;
+.locations-title {
+  margin-block: var(--appointment-gap) 0.85rem;
 }
 
-.contacts {
-  padding: 6px;
-  background-color: #FFFFFFDD;
-  text-align: center;
+.locations {
+  display: grid;
+  grid-template-columns: 1.9fr repeat(3, minmax(0, 1fr));
+  gap: 1.25rem clamp(1.25rem, 3vw, 3rem);
 }
 
-.imeil {
-  unicode-bidi:bidi-override;
-  direction: rtl;
+.locations > li {
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--line);
 }
 
-.boldo {
-  font-weight: bold;
+.locations h4 {
+  margin-block-end: 0.45rem;
+  font-size: 1.4rem;
 }
 
-.nonboldo {
-  font-weight: normal;
+.locations ul {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.site-footer {
+  padding-block: 1.3rem;
+  border-block-start: 1px solid var(--line);
+  color: var(--olive);
+  font: 600 1.1rem/1.5 var(--serif);
+}
+
+@media (max-width: 58rem) {
+  .hero-inner {
+    width: min(78%, 49rem);
+  }
+
+  .services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .locations {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 38rem) {
+  body {
+    font-size: 1rem;
+  }
+
+  .header-inner {
+    min-height: 0;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding-block: 0.9rem 0.45rem;
+  }
+
+  .nav-list {
+    justify-content: center;
+    column-gap: 1.4rem;
+  }
+
+  .hero {
+    min-height: 0;
+    background-position: center bottom;
+    background-size: 100% auto;
+  }
+
+  .hero-inner {
+    width: min(100% - 2.5rem, 26rem);
+    padding-block: 2.6rem calc(100vw / 3 + 0.65rem);
+  }
+
+  .hero h1 {
+    font-size: clamp(2.65rem, 10vw, 3.6rem);
+  }
+
+  .hero-inclusion {
+    margin-block-start: 1rem;
+  }
+
+  .hero .button {
+    margin-block-start: 1.55rem;
+  }
+
+  .services,
+  .training-inner,
+  .locations {
+    grid-template-columns: 1fr;
+  }
+
+  .services li {
+    min-height: 0;
+  }
 }
