@@ -171,10 +171,11 @@ section[id] {
 }
 
 .hero {
+  --hero-art: url("../img/hero-botanical.webp");
   display: grid;
   min-height: clamp(26rem, 33vw, 32rem);
   align-items: center;
-  background: var(--sage) url("../img/hero-botanical.webp") center / cover no-repeat;
+  background: var(--sage) var(--hero-art) center / cover no-repeat;
   color: var(--olive);
   text-align: center;
 }
@@ -392,14 +393,27 @@ section[id] {
   }
 
   .hero {
+    position: relative;
+    isolation: isolate;
     min-height: 0;
-    background-position: center bottom;
-    background-size: 100% auto;
+    background: var(--sage);
+  }
+
+  .hero::before {
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 0;
+    aspect-ratio: 3 / 1;
+    background:
+      linear-gradient(to bottom, var(--sage) 6%, transparent 58%),
+      var(--hero-art) center / cover no-repeat;
+    pointer-events: none;
+    content: "";
   }
 
   .hero-inner {
     width: min(100% - 2.5rem, 26rem);
-    padding-block: 2.6rem calc(100vw / 3 + 0.65rem);
+    padding-block: 2.6rem clamp(4.5rem, 25vw, 8.5rem);
   }
 
   .hero h1 {
